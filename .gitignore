@@ -1,0 +1,7 @@
+agentes-mascote/
+assets/originais/
+*.log
+# fora do site publicado (material interno)
+docs/
+.claude/
+*.zip

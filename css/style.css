@@ -1,0 +1,264 @@
+/* Amanda Loren · Neuropsicóloga · v4 "Capa"
+   3 cores: creme (fundo) · rosé do logo (destaques) · cacau (texto).
+   A Amanda é a protagonista: fotos em arco, nome gigante, pouco texto. */
+
+:root {
+  --creme: #F7F1EE;
+  --rose: #B29086;
+  --rose-texto: #836158;   /* mesmo rosé, mais fundo, para texto pequeno no creme */
+  --cacau: #2B1F1D;
+  --linha: rgba(43, 31, 29, .14);
+
+  --serif: "Cormorant Garamond", "Times New Roman", serif;
+  --sans: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --margem: clamp(20px, 6vw, 96px);
+  --ease: cubic-bezier(.2, .7, .1, 1);
+
+  /* tamanho da foto da capa (o JS usa a mesma conta) */
+  --fw: min(clamp(270px, 32vw, 480px), 48svh);
+  --fh: calc(var(--fw) * 4.3 / 3);
+  --fx: calc(50vw - var(--fw) / 2);
+  --fy: calc(50svh - var(--fh) / 2 + 1svh);
+  --vao: clamp(18px, 3vw, 56px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+body {
+  margin: 0; background: var(--creme); color: var(--cacau);
+  font-family: var(--sans); font-weight: 300; font-size: clamp(1rem, .96rem + .25vw, 1.15rem); line-height: 1.6;
+  overflow-x: hidden; -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+::selection { background: var(--rose); color: var(--creme); }
+.pular { position: fixed; left: 16px; top: -60px; z-index: 100; background: var(--cacau); color: var(--creme); padding: 10px 16px; border-radius: 999px; text-decoration: none; transition: top .2s; }
+.pular:focus { top: 16px; }
+:focus-visible { outline: 2px solid var(--rose-texto); outline-offset: 4px; border-radius: 6px; }
+[tabindex="-1"]:focus { outline: none; }
+
+h1, h2 { font-family: var(--serif); font-weight: 300; line-height: 1; letter-spacing: -.02em; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(2.4rem, 1.2rem + 4.2vw, 5.4rem); }
+h2 em { font-style: italic; color: var(--rose-texto); }
+p { margin: 0; text-wrap: pretty; }
+.p { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
+.p > .pi { display: inline-block; }
+
+.botao {
+  display: inline-flex; align-items: center; gap: .8em; padding: 1.15em 2.1em; border-radius: 999px;
+  background: var(--cacau); color: var(--creme); text-decoration: none;
+  font-weight: 400; font-size: .78rem; letter-spacing: .18em; text-transform: uppercase;
+  transition: background .4s var(--ease);
+}
+.botao::after { content: "→"; letter-spacing: 0; transition: transform .35s var(--ease); }
+.botao:hover { background: var(--rose-texto); }
+.botao:hover::after { transform: translateX(5px); }
+
+/* ---------- Loader ---------- */
+.loader { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; align-content: center; gap: clamp(18px, 4vh, 36px); background: var(--creme); transition: opacity 1.1s var(--ease), visibility 1.1s; }
+.loader-tela { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; }
+.loader-logo { position: relative; width: min(82vw, 560px); height: auto; opacity: 0; }
+.loader-num { position: relative; font-family: var(--serif); font-size: 1.25rem; letter-spacing: .08em; color: var(--rose-texto); font-variant-numeric: tabular-nums; }
+.loader.saiu { opacity: 0; visibility: hidden; }
+html:not(.js) .loader { display: none; }
+
+/* ---------- Navegação mínima ---------- */
+.marca { position: fixed; top: clamp(14px, 2.4vw, 26px); left: var(--margem); z-index: 40; width: clamp(96px, 9vw, 126px); transition: opacity .45s var(--ease), transform .45s var(--ease); }
+.marca img { width: 100%; }
+.marca.escondida { opacity: 0; transform: translateY(-12px); pointer-events: none; }
+.progresso { position: fixed; left: 0; right: 0; bottom: 0; height: 2px; z-index: 40; }
+.progresso span { display: block; height: 100%; background: var(--rose); transform-origin: 0 50%; transform: scaleX(0); }
+
+/* ---------- Borboletas ---------- */
+.enxame { position: fixed; inset: 0; z-index: 30; pointer-events: none; overflow: hidden; transition: opacity .6s var(--ease); }
+.enxame.escondido { opacity: 0; }
+.bf { position: absolute; left: 0; top: 0; width: 34px; height: 34px; margin: -17px 0 0 -17px; color: var(--rose); will-change: transform; opacity: 0; }
+.bf svg { width: 100%; height: 100%; overflow: visible; fill: currentColor; }
+
+/* ---------- 1 · Capa ---------- */
+.capa { position: relative; height: 270vh; }
+.capa-palco { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+/* foto no centro; "Amanda" de um lado e "Loren" do outro, inteiros (o JS reduz a letra se faltar espaço) */
+.capa-nome { position: absolute; inset: 0; z-index: 3; pointer-events: none; font-size: clamp(3rem, 7.4vw, 9.5rem); }
+.nome-a, .nome-b { position: absolute; line-height: .9; font-weight: 300; letter-spacing: -.03em; white-space: nowrap; transform: translateY(-50%); }
+.nome-a > span, .nome-b > span { display: inline-block; }
+.nome-a { right: calc(50% + var(--fw) / 2 + var(--vao)); top: calc(var(--fy) + var(--fh) * .42); }
+.nome-b { left: calc(50% + var(--fw) / 2 + var(--vao)); top: calc(var(--fy) + var(--fh) * .58); color: var(--rose-texto); }
+/* "Loren" na letra manuscrita, como no logo */
+.nome-a > span, .nome-b > span { font-family: "Great Vibes", "Cormorant Garamond", cursive; font-size: 1.32em; letter-spacing: 0; line-height: 1; padding: 0 .08em; }
+
+/* detalhes sem texto: disco rosé suave atrás da foto, arco em linha fina deslocado e um ponto */
+.capa-disco {
+  position: absolute; z-index: 0; pointer-events: none;
+  width: calc(var(--fw) * 1.35); aspect-ratio: 1; border-radius: 50%;
+  left: calc(var(--fx) - var(--fw) * .175 + var(--fw) * .22); top: calc(var(--fy) - var(--fw) * .28);
+  background: radial-gradient(circle at 50% 50%, rgba(178, 144, 134, .26) 0%, rgba(178, 144, 134, .12) 45%, rgba(178, 144, 134, 0) 70%);
+}
+.capa-foto {
+  position: absolute; z-index: 2; margin: 0; overflow: hidden;
+  left: var(--fx); top: var(--fy);
+  width: var(--fw); height: var(--fh);
+  border-radius: calc(var(--fw) / 2) calc(var(--fw) / 2) 28px 28px;
+}
+.capa-foto { background: #DDC5BF; } /* mesma cor do fundo da foto */
+.capa-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; opacity: 0; }
+/* a Amanda recortada, um pouco maior que o arco e presa na base: a cabeça sai pelo topo.
+   O invólucro cuida da entrada (junto com o arco); a imagem cuida do scroll. */
+.capa-recorte-entra { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.capa-recorte {
+  position: absolute; z-index: 3; pointer-events: none;
+  width: calc(var(--fw) * 1.14); height: calc(var(--fh) * 1.14); max-width: none;
+  left: calc(var(--fx) - var(--fw) * .07); top: calc(var(--fy) - var(--fh) * .14);
+  object-fit: cover; object-position: 50% 22%;
+  clip-path: inset(0 6.15% 0 6.15% round 0 0 28px 28px);
+}
+/* Com animação: as duas fotos ficam sempre do tamanho da tela e a abertura é feita só com
+   escala (transform) e recorte (clip-path), que a placa de vídeo anima sem refazer o layout. */
+.capa-foto-entra { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.capa-sombra-arco {
+  position: absolute; z-index: 1; pointer-events: none;
+  left: var(--fx); top: var(--fy); width: var(--fw); height: var(--fh);
+  border-radius: calc(var(--fw) / 2) calc(var(--fw) / 2) 28px 28px;
+  box-shadow: 0 50px 90px -50px rgba(43, 31, 29, .55);
+}
+html.anima .capa-foto, html.anima .capa-recorte {
+  top: 0; height: 100%; max-width: none;
+  width: var(--lw, 100%); left: calc((100% - var(--lw, 100%)) / 2);
+  border-radius: 0; box-shadow: none; filter: none;
+  will-change: transform, clip-path; backface-visibility: hidden;
+}
+html.anima .capa-foto { transform-origin: 50% 50%; }
+html.anima .capa-recorte { transform-origin: 50% 100%; clip-path: none; }
+html.anima .capa-foto img, html.anima .capa-recorte { object-position: 50% 20%; }
+/* a foto e a sombra viram camadas próprias: o arco que se abre só recorta, não repinta a imagem */
+html.anima .capa-foto img, html.anima .capa-sombra { will-change: opacity; transform: translateZ(0); }
+/* 1% (invisível) em vez de 0: o navegador já prepara a imagem grande antes, sem engasgo quando ela aparece */
+html.anima .capa-foto img, html.anima .capa-sombra { opacity: .01; }
+html.anima .capa-sobre { will-change: transform, opacity; }
+.capa-sombra { position: absolute; inset: 0; background: linear-gradient(to top, rgba(43, 31, 29, .78) 0%, rgba(43, 31, 29, .25) 40%, rgba(43, 31, 29, 0) 62%); opacity: 0; }
+.capa-linha {
+  position: absolute; z-index: 3; left: var(--margem); right: var(--margem); top: calc(var(--fy) + var(--fh) + 2.6svh);
+  text-align: center; font-family: var(--serif); font-size: clamp(1.1rem, .95rem + .55vw, 1.55rem); line-height: 1.3;
+}
+.capa-linha > span { display: inline-block; }
+.capa-linha em { font-style: italic; color: var(--rose-texto); }
+.capa-sobre { position: absolute; left: var(--margem); right: var(--margem); bottom: clamp(48px, 11vh, 120px); z-index: 3; color: var(--creme); opacity: 0; display: grid; gap: 18px; justify-items: center; text-align: center; }
+.capa-frase { font-family: var(--serif); font-weight: 300; font-size: clamp(2.8rem, 1.4rem + 5vw, 6.6rem); line-height: .95; letter-spacing: -.02em; }
+.capa-frase em { font-style: italic; color: #E2CCC5; }
+.capa-cred { max-width: 34ch; font-size: clamp(1rem, .95rem + .3vw, 1.2rem); opacity: .88; }
+/* sem animação: capa parada e a frase logo abaixo */
+html:not(.anima) .capa { height: auto; padding-bottom: clamp(240px, 36vh, 340px); }
+html:not(.anima) .capa-palco { position: relative; overflow: visible; }
+html:not(.anima) .capa-sobre { top: 100%; bottom: auto; padding-top: clamp(40px, 8vh, 80px); color: var(--cacau); opacity: 1; }
+html:not(.anima) .capa-frase em { color: var(--rose-texto); }
+
+/* ---------- 2 · Frase ---------- */
+.frase { min-height: 90svh; display: grid; place-items: center; padding: 120px var(--margem); text-align: center; }
+.frase h2 { max-width: 15ch; font-size: clamp(2.6rem, 1.2rem + 5.4vw, 6.4rem); }
+
+/* ---------- Seções ---------- */
+.secao { position: relative; padding: clamp(90px, 15vh, 170px) var(--margem); max-width: 1280px; margin: 0 auto; }
+
+.escolha h2 { text-align: center; max-width: 18ch; margin: 0 auto; font-size: clamp(2.4rem, 1.4rem + 3.2vw, 4.6rem); }
+.escolha h2::after { content: ""; display: block; width: 56px; height: 1px; margin: clamp(22px, 3.5vh, 34px) auto clamp(44px, 7vh, 76px); background: var(--rose); }
+
+/* dois cartões: número, título, descrição, seta e uma foto dela em arco */
+.caminhos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.2vw, 28px); max-width: 1180px; margin: 0 auto; }
+.caminho {
+  position: relative; isolation: isolate; overflow: hidden; cursor: pointer; text-align: left;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr auto;
+  grid-template-areas: "num foto" "quem foto" "oferta seta";
+  column-gap: clamp(16px, 2vw, 28px); row-gap: 14px;
+  padding: clamp(26px, 3vw, 40px); min-height: clamp(260px, 34vh, 340px);
+  border: 1px solid var(--linha); border-radius: 28px; background: rgba(221, 197, 191, .28);
+  transition: color .5s var(--ease), transform .6s var(--ease), box-shadow .6s var(--ease), border-color .5s;
+}
+.caminho::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--cacau); transform: scaleY(0); transform-origin: 50% 100%; transition: transform .65s var(--ease); }
+.caminho:hover, .caminho[aria-pressed="true"] { color: var(--creme); border-color: var(--cacau); transform: translateY(-6px); box-shadow: 0 40px 70px -40px rgba(43, 31, 29, .55); }
+.caminho:hover::before, .caminho[aria-pressed="true"]::before { transform: scaleY(1); }
+.caminho-num { grid-area: num; font-family: var(--serif); font-style: italic; font-size: 1.1rem; color: var(--rose-texto); transition: color .5s; }
+.caminho-quem { grid-area: quem; align-self: end; font-family: var(--serif); font-weight: 300; font-size: clamp(2rem, 1.2rem + 2.2vw, 3.4rem); line-height: 1; letter-spacing: -.02em; }
+.caminho-oferta { grid-area: oferta; align-self: center; max-width: 26ch; font-size: .92rem; line-height: 1.45; color: var(--rose-texto); transition: color .5s; }
+.caminho:hover .caminho-oferta, .caminho[aria-pressed="true"] .caminho-oferta,
+.caminho:hover .caminho-num, .caminho[aria-pressed="true"] .caminho-num { color: var(--rose); }
+.caminho-seta { grid-area: seta; justify-self: end; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; border: 1px solid currentColor; font-size: 1.15rem; transition: transform .5s var(--ease), background .5s, color .5s; }
+.caminho:hover .caminho-seta { transform: rotate(-45deg); background: var(--rose); color: var(--cacau); border-color: var(--rose); }
+.caminho-foto { grid-area: foto; justify-self: end; width: clamp(96px, 10vw, 136px); aspect-ratio: 3 / 4; border-radius: 999px 999px 14px 14px; overflow: hidden; background: #DDC5BF; }
+.caminho-foto img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.05); transition: transform .8s var(--ease); }
+.caminho:hover .caminho-foto img { transform: scale(1.14); }
+
+.foto { margin: 0; aspect-ratio: 3 / 4; border-radius: 999px 999px 28px 28px; overflow: hidden; max-width: 470px; width: 100%; justify-self: center; box-shadow: 0 40px 80px -46px rgba(43, 31, 29, .5); }
+.foto img { width: 100%; height: 100%; object-fit: cover; }
+
+.servico { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); gap: clamp(40px, 8vw, 140px); align-items: center; }
+.servico-inverso .foto { order: 2; }
+.servico-texto { display: grid; gap: 24px; justify-items: start; }
+.servico-nome { font-family: var(--serif); font-style: italic; font-size: clamp(1.2rem, 1rem + .6vw, 1.55rem); color: var(--rose-texto); }
+.lista { list-style: none; margin: 6px 0 12px; padding: 0; width: 100%; max-width: 460px; }
+.lista li { display: flex; gap: 14px; padding: 14px 0; border-top: 1px solid var(--linha); }
+.lista li::before { content: ""; flex: 0 0 auto; width: 18px; height: 1px; margin-top: .85em; background: var(--rose); }
+
+.cabeca { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: clamp(48px, 9vh, 96px); }
+.alternar { display: inline-flex; padding: 4px; gap: 4px; border-radius: 999px; border: 1px solid var(--linha); }
+.alternar button { border: 0; background: transparent; cursor: pointer; padding: .75em 1.3em; border-radius: 999px; font-size: .82rem; letter-spacing: .08em; transition: background .35s var(--ease), color .35s; }
+.alternar button[aria-selected="true"] { background: var(--cacau); color: var(--creme); }
+[data-painel][hidden] { display: none !important; }
+
+.etapas-area { position: relative; }
+.etapas-linha { position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--linha); }
+.etapas-linha span { position: absolute; inset: 0; background: var(--rose-texto); transform-origin: 0 50%; transform: scaleX(var(--l, 1)); }
+.etapas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 3vw, 48px); }
+.etapas li { position: relative; display: grid; align-content: start; gap: 10px; padding-top: 34px; font-family: var(--serif); font-size: clamp(1.4rem, 1.1rem + 1vw, 2.1rem); line-height: 1.1; }
+.etapas li::before { content: ""; position: absolute; left: 0; top: -5px; width: 11px; height: 11px; border-radius: 50%; background: var(--rose-texto); box-shadow: 0 0 0 6px var(--creme); }
+.etapas li span { font-style: italic; font-weight: 300; font-size: clamp(4.5rem, 3rem + 5vw, 8.5rem); line-height: .85; color: var(--rose); }
+
+.faq details { border-bottom: 1px solid var(--linha); }
+.faq summary { list-style: none; cursor: pointer; position: relative; padding: 24px 56px 24px 0; font-family: var(--serif); font-size: clamp(1.3rem, 1.1rem + .9vw, 1.9rem); line-height: 1.2; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; position: absolute; right: 6px; top: 50%; width: 16px; height: 16px; margin-top: -8px; background: linear-gradient(var(--rose-texto), var(--rose-texto)) center / 100% 1.5px no-repeat, linear-gradient(var(--rose-texto), var(--rose-texto)) center / 1.5px 100% no-repeat; transition: transform .4s var(--ease); }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { padding: 0 56px 26px 0; opacity: .78; max-width: 60ch; }
+
+.contato { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1fr); gap: clamp(40px, 8vw, 140px); align-items: center; }
+.foto-contato { max-width: 400px; }
+.contato-texto { display: grid; gap: 32px; justify-items: start; }
+.contato h2 { font-size: clamp(2.8rem, 1.3rem + 5vw, 6.4rem); }
+.insta { color: var(--rose-texto); text-decoration: none; letter-spacing: .06em; }
+.insta:hover { text-decoration: underline; }
+.rodape { text-align: center; padding: 30px var(--margem) 44px; font-size: .78rem; letter-spacing: .08em; opacity: .6; }
+
+/* ---------- Telas ---------- */
+@media (max-width: 900px) {
+  .servico, .contato { grid-template-columns: 1fr; }
+  .servico-inverso .foto { order: 0; }
+  .foto { max-width: 380px; }
+  .etapas { grid-template-columns: 1fr; gap: 34px; }
+  .etapas li { grid-template-columns: auto 1fr; align-items: center; gap: 18px; padding-top: 0; padding-left: 30px; }
+  .etapas li::before { left: -5px; top: 50%; margin-top: -5px; }
+  .etapas li span { font-size: 4.2rem; min-width: 1.1ch; }
+  .etapas-linha { right: auto; bottom: 0; width: 1px; height: auto; }
+  .etapas-linha span { transform-origin: 50% 0; transform: scaleY(var(--l, 1)); }
+}
+@media (max-width: 700px) {
+  :root { --fw: min(72vw, 48svh * 3 / 4.3); --fy: calc(50svh - var(--fh) / 2 + 1svh); }
+  .capa-nome { font-size: 16vw; }
+  .nome-a { right: auto; left: var(--margem); top: auto; bottom: calc(100svh - var(--fy) + var(--fh) * .14 + 6px); transform: none; }
+  .nome-b { left: auto; right: var(--margem); top: calc(var(--fy) + var(--fh) + 4px); transform: none; }
+  .capa-linha { top: auto; bottom: 3svh; font-size: 1.05rem; }
+  .cabeca { display: grid; }
+  .alternar { width: 100%; }
+  .alternar button { flex: 1; white-space: nowrap; padding: .75em .6em; font-size: .78rem; letter-spacing: .04em; }
+  .caminho-seta { width: 44px; height: 44px; }
+  .caminhos { grid-template-columns: 1fr; }
+  .caminho { min-height: 0; }
+  .caminho-foto { width: 86px; }
+  .rodape { padding-bottom: 86px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  .enxame { display: none; }
+}
