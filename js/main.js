@@ -261,8 +261,12 @@
     const x = g.left + g.fw / 2 - pw / 2;
     const ix = Math.max(0, (lw - g.fw / k) / 2); const ix2 = Math.max(0, (lw - g.fw / k2) / 2);
     const rt = (g.fw / 2) / k; const rb = 28 / k; const rb2 = 28 / k2;
+    // celular em pé: a foto não estica até a altura da tela (ficaria ampliada demais e borrada).
+    // ela cresce até a largura da tela, encostada embaixo; acima, o mesmo rosé do fundo da foto completa a tela
+    const fim = innerWidth <= 700 ? Math.min(1, pw / lw) : 1;
     return {
-      k, k2, x,
+      k, k2, x, fim,
+      yFimFoto: (ph - ph * fim) / 2,
       yFoto: g.top + g.fh / 2 - ph / 2,
       yRec: g.top + g.fh - ph,
       clipFoto: `inset(0px ${ix}px 0px ${ix}px round ${rt}px ${rt}px ${rb}px ${rb}px)`,
@@ -270,19 +274,23 @@
     };
   };
   const cenaCapa = () => {
+    // borboletas fora de cena enquanto a foto grande ocupa a tela (não pousam nem voam sobre o rosto)
+    ST.create({ trigger: '.capa', start: () => `top+=${($('.capa').offsetHeight - innerHeight) * 0.12} top`, end: 'bottom 35%', invalidateOnRefresh: true,
+      toggleClass: { targets: camadaBf, className: 'escondido' } });
     gsap.timeline({
       scrollTrigger: { trigger: '.capa', start: 'top top', end: 'bottom bottom', scrub: 0.5, invalidateOnRefresh: true,
         // com a foto crescendo, as borboletas saem de cena para não passar sobre o rosto dela
-        onUpdate: (s) => { foto.classList.toggle('sem-pouso', s.progress > 0.12); camadaBf.classList.toggle('escondido', s.progress > 0.12 && s.progress < 0.999); } },
+        onUpdate: (s) => { foto.classList.toggle('sem-pouso', s.progress > 0.12); } },
     })
       // só escala + recorte (placa de vídeo): a foto, do tamanho da tela, começa reduzida ao arco e cresce
       .fromTo(foto,
         { scale: () => quadro().k, x: () => quadro().x, y: () => quadro().yFoto, clipPath: () => quadro().clipFoto },
-        { scale: 1, x: 0, y: 0, clipPath: 'inset(0px 0px 0px 0px round 0px 0px 0px 0px)', ease: 'power2.inOut', duration: 1 }, 0)
+        { scale: () => quadro().fim, x: 0, y: () => quadro().yFimFoto, clipPath: 'inset(0px 0px 0px 0px round 0px 0px 0px 0px)', ease: 'power2.inOut', duration: 1 }, 0)
       // a Amanda recortada (14% maior, presa na base do arco) cresce junto e termina exatamente sobre a foto inteira
       .fromTo('.capa-recorte',
         { scale: () => quadro().k2, x: () => quadro().x, y: () => quadro().yRec, clipPath: () => quadro().clipRec, opacity: 1 },
-        { scale: 1, x: 0, y: 0, clipPath: 'inset(0px 0px 0px 0px round 0px 0px 0px 0px)', ease: 'power2.inOut', duration: 1 }, 0)
+        { scale: () => quadro().fim, x: 0, y: 0, clipPath: 'inset(0px 0px 0px 0px round 0px 0px 0px 0px)', ease: 'power2.inOut', duration: 1 }, 0)
+      .fromTo('.capa-fundo', { opacity: 0 }, { opacity: () => (quadro().fim < 1 ? 1 : 0), duration: 0.3, ease: 'none' }, 0.15)
       .to('.capa-sombra-arco', { opacity: 0, duration: 0.15, ease: 'none' }, 0)
       .to('.nome-a', { xPercent: -45, opacity: 0, ease: 'power2.in', duration: 0.7 }, 0)
       .to('.nome-b', { xPercent: 45, opacity: 0, ease: 'power2.in', duration: 0.7 }, 0)
@@ -337,7 +345,10 @@
   const tela = $('.loader-tela');
   const logoLoader = $('.loader-logo');
   const MODO = new URLSearchParams(location.search).get('abertura') === '1' ? 1 : 2; // padrão: 2 (pedaços); ?abertura=1 mostra a versão de pontos
-  const imagens = ['assets/img/logo-amanda-loren-260.webp', 'assets/img/amanda-larga-1920.webp', 'assets/img/amanda-larga-recorte.webp'];
+  const celular = matchMedia('(max-width: 700px)').matches;
+  const imagens = ['assets/img/logo-amanda-loren-260.webp'].concat(celular
+    ? ['assets/img/amanda-celular.webp', 'assets/img/amanda-celular-recorte.webp']
+    : ['assets/img/amanda-larga-1920.webp', 'assets/img/amanda-larga-recorte.webp']);
   let prontos = 0;
   const totalItens = imagens.length + 2; // + fontes + logo do loader
   const conta = () => { prontos++; };

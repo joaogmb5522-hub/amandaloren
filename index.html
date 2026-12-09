@@ -16,11 +16,12 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/img/favicon-180.png">
   <link rel="preload" as="image" href="assets/img/logo-amanda-loren-900.webp">
-  <link rel="preload" as="image" href="assets/img/amanda-larga-recorte.webp">
+  <link rel="preload" as="image" href="assets/img/amanda-larga-recorte.webp" media="(min-width: 701px)">
+  <link rel="preload" as="image" href="assets/img/amanda-celular-recorte.webp" media="(max-width: 700px)">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&family=Great+Vibes&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=7.2">
+  <link rel="stylesheet" href="css/style.css?v=7.6">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -60,16 +61,23 @@
           <span class="nome-a" aria-hidden="true">Amanda</span>
           <span class="nome-b" aria-hidden="true">Loren</span>
         </h1>
+        <span class="capa-fundo" aria-hidden="true"></span>
         <div class="capa-disco" aria-hidden="true"></div>
         <span class="capa-sombra-arco" aria-hidden="true"></span>
         <div class="capa-foto-entra">
         <figure class="capa-foto">
+          <picture>
+          <source media="(max-width: 700px)" srcset="assets/img/amanda-celular.webp" width="1130" height="1620">
           <img src="assets/img/amanda-larga-1920.webp" srcset="assets/img/amanda-larga-1920.webp 1920w, assets/img/amanda-larga-2880.webp 2880w" sizes="100vw" width="1920" height="1080" alt="Amanda Loren, neuropsicóloga, de blazer branco" fetchpriority="high">
+          </picture>
           <span class="capa-sombra" aria-hidden="true"></span>
         </figure>
         </div>
         <div class="capa-recorte-entra" aria-hidden="true">
+          <picture>
+          <source media="(max-width: 700px)" srcset="assets/img/amanda-celular-recorte.webp" width="1130" height="1620">
           <img class="capa-recorte" src="assets/img/amanda-larga-recorte.webp" width="1920" height="1080" alt="" fetchpriority="high" decoding="sync">
+          </picture>
         </div>
         <p class="capa-linha" data-pouso>Neuropsicologia aplicada ao <em>desenvolvimento infantil</em></p>
         <div class="capa-sobre">
@@ -206,6 +214,6 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
-  <script src="js/main.js?v=7.2" defer></script>
+  <script src="js/main.js?v=7.6" defer></script>
 </body>
 </html>

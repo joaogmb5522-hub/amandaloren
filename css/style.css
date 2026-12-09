@@ -82,6 +82,7 @@ html:not(.js) .loader { display: none; }
 /* ---------- 1 · Capa ---------- */
 .capa { position: relative; height: 270vh; }
 .capa-palco { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.capa-fundo { position: absolute; inset: 0; z-index: 1; background: #DDC5BF; opacity: 0; pointer-events: none; will-change: opacity; }
 /* foto no centro; "Amanda" de um lado e "Loren" do outro, inteiros (o JS reduz a letra se faltar espaço) */
 .capa-nome { position: absolute; inset: 0; z-index: 3; pointer-events: none; font-size: clamp(3rem, 7.4vw, 9.5rem); }
 .nome-a, .nome-b { position: absolute; line-height: .9; font-weight: 300; letter-spacing: -.03em; white-space: nowrap; transform: translateY(-50%); }
